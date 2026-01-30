@@ -5,6 +5,7 @@ import {
   ExpoSpeechRecognitionModule,
   useSpeechRecognitionEvent,
 } from "expo-speech-recognition";
+import * as Speech from 'expo-speech';
 
 export default function App() {
   const [backgroundColor, setBackgroundColor] = useState('#FFFFFF');
@@ -71,10 +72,14 @@ export default function App() {
     const transcript = event.results[0]?.transcript?.toLowerCase() || '';
     setRecognizedText(transcript);
     
-    // Check if the transcript contains a color
     for (const [colorName, colorValue] of Object.entries(colorMap)) {
       if (transcript.includes(colorName)) {
         setBackgroundColor(colorValue);
+        Speech.speak(`Here is the ${colorName} screen`, {
+          language: 'en-US',
+          pitch: 1.0,
+          rate: 1.0,
+        });
         break;
       }
     }
